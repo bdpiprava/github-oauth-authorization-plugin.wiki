@@ -1,13 +1,13 @@
-# Github oauth authorization plugin for GoCD
+# Github OAuth authorization plugin for GoCD
 
-Welcome to the github-oauth-authorization-plugin wiki!
+Welcome to the Github-OAuth-authorization-plugin wiki!
 
 [![Build Status](https://semaphoreci.com/api/v1/bdpiparva/github-oauth-authorization-plugin/branches/master/badge.svg)](https://semaphoreci.com/bdpiparva/github-oauth-authorization-plugin)
 
 ## Requirements
 
 * GoCD server version v17.5.0 or above
-* GitHub oauth application's `ClientId` and `ClientSectret`
+* GitHub OAuth application's `ClientId` and `ClientSectret`
 * GitHub `personal access token` to access private organizations and teams 
 
 ## Installation
@@ -18,9 +18,9 @@ on Windows.
 
 ## Configuration
 
-###  Create GitHub oauth application
+###  Create GitHub OAuth application
 
-1. Login into your GitHub account
+1. Login to your GitHub account
 2. Navigate to [Developer applications](https://github.com/settings/developers)
 3. Click **Register a new application**.
 4. In "Application name", type the name of your app.
@@ -46,7 +46,7 @@ on Windows.
 
 ### Create Authorization Configuration
 
-1. Login to `GoCD server` as admin and navigate to **_Admin_** _>_ **_Security_** _>_ **_Authorization Configuration_**
+1. Log in to `GoCD server` as admin and navigate to **_Admin_** _>_ **_Security_** _>_ **_Authorization Configuration_**
 2. Click on **_Add_** to create new authorization configuration
     1. Specify `id` for auth config
     2. Select `GitHub authorization plugin for GoCD` for **_Plugin id_**
@@ -57,16 +57,16 @@ on Windows.
     
 ### Create Role Configuration
 
-1. Login to `GoCD server` as admin and navigate to **_Admin_** _>_ **_Security_** _>_ **_Role Configuration_**   
+1. Log in to `GoCD server` as admin and navigate to **_Admin_** _>_ **_Security_** _>_ **_Role Configuration_**   
 2. Click on **_Add_** to create new role configuration
     1. Specify `name` for your role
     2. Select `Auth Config Id` of previously created [authorization configuration](#create-authorization-configuration)
     3. Specify `GitHub organization's` name for **_GitHub organizations_**  
-        - If user is a member of at least one organization specified here, then plugin will assign this role to user
+        - If a user is a member of at least one organization specified here, then the plugin will assign this role to the user
         - Must be provided as comma-separated values
     4. Specify `GitHub Teams` name for **_GitHub teams_** 
-        - If user is a member of at least one of the organization team, then plugin will assign this role to user
+        - If a user is a member of at least one of the organization team, then the plugin will assign this role to the user
         - Must be provided in `OrganizationName: TeamA, TeamB ... TeamN` format
     5. Specify `username` of GitHub users for `GitHub users`
-        - If user's username is listed here, then plugin will assign this role to user
+        - If user's username is listed here, then the plugin will assign this role to the user
         - Must be provided as comma-separated values             
